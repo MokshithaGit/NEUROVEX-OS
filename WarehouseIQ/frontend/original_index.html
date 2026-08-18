@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WAREX AI — Autonomous Smart Fulfillment & Digital Twin Platform</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              cyan: '#00f0ff',
+              purple: '#a855f7',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              red: '#ef4444',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #020617;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff66;
+    }
+    .active-nav-tab {
+      background: linear-gradient(to right, rgba(6, 182, 212, 0.2), rgba(99, 102, 241, 0.2)) !important;
+      color: #67e8f9 !important;
+      border-color: rgba(6, 182, 212, 0.4) !important;
+      box-shadow: 0 4px 12px -2px rgba(8, 145, 178, 0.3) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      {/* Brand Logo */}
+      <div onclick="navigateTab('landing')" class="flex items-center gap-3 cursor-pointer group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+            <i data-lucide="boxes" class="w-5 h-5 text-cyan-400 group-hover:rotate-12 transition"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-white text-lg tracking-tight">
+              WAREX<span class="text-cyan-400">.AI</span>
+            </span>
+            <span class="text-[9px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+              v2.4 PRO
+            </span>
+          </div>
+          <p class="text-[10px] text-slate-400 font-mono hidden sm:block">Autonomous Warehouse OS</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-2xl border border-slate-800/80 shadow-inner">
+        <button onclick="navigateTab('landing')" class="nav-tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition" data-route="landing">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Home</span>
+        </button>
+        <button onclick="navigateTab('dashboard')" class="nav-tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition active-nav-tab" data-route="dashboard">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </button>
+        <button onclick="navigateTab('digital-twin')" class="nav-tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition" data-route="digital-twin">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>Digital Twin</span>
+        </button>
+        <button onclick="navigateTab('inventory')" class="nav-tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition" data-route="inventory">
+          <i data-lucide="boxes" class="w-4 h-4"></i>
+          <span>Inventory</span>
+        </button>
+        <button onclick="navigateTab('computer-vision')" class="nav-tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition" data-route="computer-vision">
+          <i data-lucide="eye" class="w-4 h-4"></i>
+          <span>AI Vision</span>
+        </button>
+        <button onclick="navigateTab('anomalies')" class="nav-tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition" data-route="anomalies">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          <span>Anomalies</span>
+          <span id="nav-anomaly-badge" class="text-[9px] font-mono font-extrabold px-1.5 py-0.2 rounded-full bg-red-500 text-slate-950">2</span>
+        </button>
+        <button onclick="navigateTab('forecasting')" class="nav-tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition" data-route="forecasting">
+          <i data-lucide="trending-up" class="w-4 h-4"></i>
+          <span>Forecasting</span>
+        </button>
+        <button onclick="navigateTab('alerts')" class="nav-tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition" data-route="alerts">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          <span>Alerts</span>
+          <span id="nav-alert-badge" class="text-[9px] font-mono font-extrabold px-1.5 py-0.2 rounded-full bg-cyan-400 text-slate-950">3</span>
+        </button>
+      </nav>
+
+      <!-- Action Toggles -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAudioSynthesizer()" id="audio-toggle-btn" title="Toggle Procedural Web Audio" class="p-2.5 rounded-xl border border-cyan-500/40 bg-slate-900 text-cyan-400 hover:bg-slate-800 transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+
+        <button onclick="toggleSimulationLoop()" id="sim-loop-btn" title="Toggle Continuous Simulation Loop" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-emerald-400 transition">
+          <i data-lucide="pause" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Row -->
+    <div class="flex lg:hidden overflow-x-auto gap-1 pt-3 pb-1">
+      <button onclick="navigateTab('landing')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 whitespace-nowrap">Home</button>
+      <button onclick="navigateTab('dashboard')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 font-bold whitespace-nowrap">Dashboard</button>
+      <button onclick="navigateTab('digital-twin')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 whitespace-nowrap">Digital Twin</button>
+      <button onclick="navigateTab('inventory')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 whitespace-nowrap">Inventory</button>
+      <button onclick="navigateTab('computer-vision')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 whitespace-nowrap">AI Vision</button>
+      <button onclick="navigateTab('anomalies')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 whitespace-nowrap">Anomalies</button>
+      <button onclick="navigateTab('forecasting')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 whitespace-nowrap">Forecasting</button>
+      <button onclick="navigateTab('alerts')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 whitespace-nowrap">Alerts</button>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8" id="app-root">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-slate-800/80 py-6 px-4 lg:px-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span class="font-mono text-slate-400">WAREX AI Autonomous Warehouse Intelligence System</span>
+      </div>
+      <div class="font-mono text-slate-500 text-[11px]">
+        Dijkstra-TSP Spatial Routing • YOLOv10 Edge Vision • FEFO Cryo Rebalance • Web Audio Engine
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Bundle Scripts -->
+  <script src="/js/warex_app.js"></script>
+</body>
+</html>

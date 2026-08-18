@@ -1,0 +1,256 @@
+/* WarehouseIQ Cyber-Industrial 2D/2.5D Digital Twin Floor Map */
+
+.map-container-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.warehouse-canvas-container {
+  background: radial-gradient(circle at 50% 50%, #0d121d 0%, #06080d 100%);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(0, 240, 255, 0.05);
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.svg-warehouse-floor {
+  width: 100%;
+  height: auto;
+  min-height: 500px;
+  background-color: #05070c;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: crosshair;
+}
+
+/* Zone Rectangles */
+.zone-rect {
+  fill-opacity: 0.06;
+  stroke-dasharray: 6 3;
+  stroke-width: 1.5;
+  transition: fill-opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.zone-rect:hover {
+  fill-opacity: 0.14;
+  stroke-width: 2;
+}
+
+.aisle-label {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 800;
+  fill: #64748b;
+  text-anchor: middle;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Bins */
+.bin-node {
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.bin-node:hover {
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.9));
+  transform: translateY(-1px);
+}
+
+.bin-rect {
+  fill: #111726;
+  stroke: #1e293b;
+  stroke-width: 1.2;
+  rx: 5;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.bin-rect.highlighted {
+  stroke: #00f0ff;
+  stroke-width: 2.5;
+  fill: #083344;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.8));
+}
+
+.bin-rect.quarantine {
+  stroke: #f43f5e;
+  fill: #3b0712;
+  filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.6));
+}
+
+.bin-text {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: #e2e8f0;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* Pick Route Line Animation */
+.pick-path-line {
+  fill: none;
+  stroke: #00f0ff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 10 5;
+  animation: laserFlow 1.2s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.8));
+}
+
+@keyframes laserFlow {
+  from { stroke-dashoffset: 30; }
+  to { stroke-dashoffset: 0; }
+}
+
+.waypoint-marker {
+  fill: #00f0ff;
+  stroke: #ffffff;
+  stroke-width: 2;
+  animation: pulseWaypoint 1.5s infinite;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 1));
+}
+
+@keyframes pulseWaypoint {
+  0%, 100% { r: 6; opacity: 1; }
+  50% { r: 9; opacity: 0.5; }
+}
+
+/* Autonomous Mobile Robot (AMR / AGV) Animation */
+.agv-robot {
+  transition: transform 1s ease-in-out;
+  cursor: pointer;
+}
+
+.agv-pulse-ring {
+  fill: none;
+  stroke: #10b981;
+  stroke-width: 1.5;
+  animation: agvRing 2s infinite ease-out;
+}
+
+@keyframes agvRing {
+  0% { r: 8; opacity: 1; }
+  100% { r: 18; opacity: 0; }
+}
+
+/* Map Inspector Panel */
+.map-inspector-panel {
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-surface));
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.inspector-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bin-metric-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+}
+
+.route-summary-box {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(2, 132, 199, 0.05));
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-top: 10px;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.08);
+}
+
+.route-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.route-stat-item {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.route-stat-val {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.turn-by-turn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.turn-step {
+  font-size: 12.5px;
+  background: var(--bg-surface);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--neon-cyan);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 1100px) {
+  .map-container-wrapper { grid-template-columns: 1fr; }
+}
